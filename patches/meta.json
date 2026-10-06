@@ -1,0 +1,12 @@
+{
+  "base_release": "minds-v0.8.4",
+  "base_commit": "d152f716583f9f05d1b5002b6ddc706a2f8c5b1f",
+  "cut_from_commit": "46ee64481db442877635e37e5d94c2ea749fa54f",
+  "files": 77,
+  "includes": [
+    "the dock (left-edge, every installed app, names on hover, click brings the window back, open-window dots)",
+    "no bottom taskbar, no desktop icons, no desktops switcher or settings dialog",
+    "no Remove from desktop / Add to desktop menu rows",
+    "no floating chat avatar; the Chat dock icon restores the pinned chat window"
+  ]
+}
