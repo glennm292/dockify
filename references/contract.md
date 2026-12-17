@@ -17,6 +17,8 @@ patch does not apply cleanly: resolve conflicts, or re-implement, until every li
    layout; the chat's pinned window itself stays (one root chat window per desktop, never closed).
 5. Toasts sit at the bottom of the screen (`--desk-toast-gap`), not above a bar.
 6. The presence strip (shown only when someone else is connected) sits at the bottom of the dock.
+6a. The guided tour's card about the chat points at the chat's dock icon (`[data-dock] [data-dock-pinned]`), since
+    no avatar is drawn; the tour's launcher row is gone with the launcher, so the tour starts only on its own.
 
 ## What the dock lists
 
@@ -44,9 +46,9 @@ patch does not apply cleanly: resolve conflicts, or re-implement, until every li
 ## What keeps working, unseen
 
 15. Desktop shortcut records, wallpapers, and desktops still exist and are still edited through
-    `system/scripts/layout.py` (`shortcut set/move/remove`, `wallpaper`, `load`) and the shell's REST
+    the `workspace-layout` command (`shortcut set/move/remove`, `wallpaper`, `load`) and the shell's REST
     routes: the user asks the agent. There is no on-screen desktop settings dialog.
-16. The agent's `layout.py open` / `focus` / `minimize` ops behave as before.
+16. The agent's `workspace-layout open` / `focus` / `minimize` ops behave as before.
 
 ## User decisions behind it
 

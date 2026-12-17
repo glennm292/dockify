@@ -22,12 +22,12 @@ workspace over with a one-click "Roll back" banner.
 SKILL.md                    the flow
 references/contract.md      exactly what a dockified workspace does -- the ground truth when the
                             patch no longer applies cleanly
-patches/dockify.patch       the complete, tested change (77 files), cut from minds-v0.8.4
+patches/dockify.patch       the complete, tested change (30 files), cut from minds-v0.12.0
 patches/meta.json           the release and commit the patch was cut from
 scripts/dockify.py          status | check | apply | verify
 ```
 
-Verified: the patch applies cleanly to a minds-v0.8.4 workspace, and the result builds, typechecks,
+Verified: the patch applies cleanly to a minds-v0.12.0 workspace, and the result builds, typechecks,
 lints, and passes the workspace screen's own tests.
 
 ## What the user gives up

@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = []
-# ///
 """Mechanical steps of the dockify skill. Standard library only; run from the workspace repo root.
 
 - ``status``  is this workspace already dockified, which release is it on, which release the patch was cut from

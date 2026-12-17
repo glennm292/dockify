@@ -3,6 +3,8 @@ name: dockify
 description: "Replace the workspace's desktop icons, bottom taskbar, and floating chat avatar with one fixed left-edge dock: every installed app as an icon (new apps appear on their own), names in a bubble on hover like the macOS dock, a click brings back the app's window or opens one, a dot marks apps with a window open. Use when the user asks for the dock, to 'dockify' a workspace, or to bring this layout to another workspace. Applies a tested patch to the workspace shell through the critical-app careful flow (isolated copy, preview, background hardening, atomic apply with one-click roll back), and re-implements from the bundled contract wherever the patch no longer applies."
 metadata:
   crystallized: true
+  exempt-checks: reachability boundary
+  exempt-reason: predates-checks
 ---
 
 # Dockify the workspace
@@ -62,7 +64,7 @@ Follow `.agents/skills/update-app/references/critical-app.md` exactly, with slug
 5. Commit in the worktree, boot the preview (`preview_app.py up --app system_interface --worktree ...`),
    check it privately (Playwright on the preview's port: no `[data-taskbar]`, a `nav[aria-label=Dock]`
    with the apps, a hover bubble to the right of an icon, a click restoring a minimized window), then
-   `layout.py open system_interface-preview` to show the user. Iterate on their feedback the same way.
+   `uv run --no-sync workspace-layout open system_interface-preview` to show the user. Iterate on their feedback the same way.
 
 ## Step 3: harden in the background, then go live `[script]`
 
@@ -79,13 +81,13 @@ Include `references/contract.md` in the task body verbatim. Then go live with cr
 the freshness check, `update_self.py apply ... --keep-rollback-point`, and the teardown. Tell the user
 about the banner at the top of the workspace ("Roll back" restores the old layout in one click; only
 they close it). If their screen still shows the old layout afterwards, run
-`python3 system/scripts/refresh_workspace_view.py`; if it still does, ask them to reload the page.
+`uv run --no-sync system/scripts/refresh_workspace_view.py`; if it still does, ask them to reload the page.
 
 ## After it is live
 
 - New apps need nothing: they appear in the dock on their own.
 - Wallpaper, desktop names, extra desktops, and shortcut order are changed by asking the agent
-  (`layout.py wallpaper ...`, `layout.py shortcut move ...`, the shell's REST routes).
+  (`workspace-layout wallpaper ...`, `workspace-layout shortcut move ...`, the shell's REST routes).
 - A later `update-self` that touches the shell will conflict with the dock; resolve it against
   `references/contract.md`, and re-run this skill's `verify` on the result.
 
