@@ -3,8 +3,6 @@ name: dockify
 description: "Replace the workspace's desktop icons, bottom taskbar, and floating chat avatar with one fixed left-edge dock: every installed app as an icon (new apps appear on their own), names in a bubble on hover like the macOS dock, a click brings back the app's window or opens one, a dot marks apps with a window open. Use when the user asks for the dock, to 'dockify' a workspace, or to bring this layout to another workspace. Applies a tested patch to the workspace shell through the critical-app careful flow (isolated copy, preview, background hardening, atomic apply with one-click roll back), and re-implements from the bundled contract wherever the patch no longer applies."
 metadata:
   crystallized: true
-  exempt-checks: reachability boundary
-  exempt-reason: predates-checks
 ---
 
 # Dockify the workspace
@@ -44,7 +42,9 @@ window back. They confirm, or not.
 
 ## Step 2: build it in an isolated copy, show it as a preview `[script + prose]`
 
-Follow `.agents/skills/update-app/references/critical-app.md` exactly, with slug `dockify`:
+The shell is a critical app, so this goes through the `update-app` skill's careful flow for a critical
+app; load that skill and follow its flow exactly, with slug `dockify`, doing these steps where it builds
+the change:
 
 1. Take the `editing critical app system_interface` and `editing critical app chat` leases (the change
    rebuilds every frontend bundle).
@@ -68,7 +68,7 @@ Follow `.agents/skills/update-app/references/critical-app.md` exactly, with slug
 
 ## Step 3: harden in the background, then go live `[script]`
 
-On the user's approval, hand the branch to a background worker exactly as critical-app.md Step 3 says.
+On the user's approval, hand the branch to a background worker exactly as that careful flow says.
 The task body's handoff shape:
 
 - the patch applied cleanly and `verify` passed: **Harden only** -- verify the e2e suite
@@ -77,7 +77,7 @@ The task body's handoff shape:
 - conflicts were resolved or parts re-implemented: **Implement for real, then harden**, naming the
   files and quoting `references/contract.md` as the contract.
 
-Include `references/contract.md` in the task body verbatim. Then go live with critical-app.md Step 4:
+Include `references/contract.md` in the task body verbatim. Then go live as the careful flow says:
 the freshness check, `update_self.py apply ... --keep-rollback-point`, and the teardown. Tell the user
 about the banner at the top of the workspace ("Roll back" restores the old layout in one click; only
 they close it). If their screen still shows the old layout afterwards, run
@@ -96,4 +96,6 @@ they close it). If their screen still shows the old layout afterwards, run
 When the dock itself changes in a workspace that has it, re-cut the patch from that workspace: the diff
 from the commit before the first dock change to the current one, limited to the dock's files, and
 update `patches/meta.json` (`base_release`, `base_commit`, `files`). Keep `references/contract.md` in step
-with every behavior change -- it, not the patch, is what survives a release that moves the shell.
+with every behavior change -- it, not the patch, is what survives a release that moves the shell -- and
+`.agents/skills/dockify/README.md` (the page people see when they browse the published skill) in step with the patch's release
+and file count.
